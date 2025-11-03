@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkuman Podcast Gabriel Rey x Dr. Tirta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .emoji {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .menu-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-title {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .menu-item {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(45deg, #5a6fd8, #6a42a0);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        .menu-icon {
+            font-size: 1.1rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+
+        .section h2::before {
+            content: attr(data-number);
+            position: absolute;
+            left: -40px;
+            top: -5px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .section p, .section li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .section ul {
+            margin-left: 20px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            margin: 15px 0;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+
+        .vocabulary-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            margin-top: 30px;
+        }
+
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .vocab-table th {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .vocab-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .vocab-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .vocab-table tr:hover {
+            background-color: #e3f2fd;
+            transition: background-color 0.3s ease;
+        }
+
+        .tag {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 5px 5px 5px 0;
+        }
+
+        .navigation {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            display: block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: #667eea;
+            transform: scale(1.5);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            color: #7f8c8d;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .section h2::before {
+                display: none;
+            }
+            
+            .navigation {
+                display: none;
+            }
+            
+            .vocab-table {
+                font-size: 0.9rem;
+            }
+
+            .menu-grid {
+                gap: 10px;
+            }
+
+            .menu-item {
+                font-size: 0.8rem;
+                padding: 10px 15px;
+            }
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-to-top:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="emoji">💎</span>
+            <h1>Rangkuman Podcast Gabriel Rey x Dr. Tirta</h1>
+            <p>Perjalanan pendiri Trif dengan aset 2 digit triliun: kripto, strategi trading, dan filosofi bisnis</p>
+        </div>
+
+        <div class="menu-container">
+            <div class="menu-title">📋 Navigasi Cepat</div>
+            <div class="menu-grid">
+                <button class="menu-item active" onclick="scrollToSection('section1')" data-section="section1">
+                    <span class="menu-icon">🏠</span>
+                    Latar Belakang
+                </button>
+                <button class="menu-item" onclick="scrollToSection('section2')" data-section="section2">
+                    <span class="menu-icon">₿</span>
+                    Penjelasan Bitcoin
+                </button>
+                <button class="menu-item" onclick="scrollToSection('section3')" data-section="section3">
+                    <span class="menu-icon">🪙</span>
+                    Altcoin & Kripto
+                </button>
+                <button class="menu-item" onclick="scrollToSection('section4')" data-section="section4">
+                    <span class="menu-icon">📊</span>
+                    Strategi Trading
+                </button>
+                <button class="menu-item" onclick="scrollToSection('section5')" data-section="section5">
+                    <span class="menu-icon">🧠</span>
+                    Mentalitas Bisnis
+                </button>
+                <button class="menu-item" onclick="scrollToSection('section6')" data-section="section6">
+                    <span class="menu-icon">🦢</span>
+                    Filosofi Golden Goose
+                </button>
+                <button class="menu-item" onclick="scrollToSection('section7')" data-section="section7">
+                    <span class="menu-icon">👨‍👦</span>
+                    Parenting & Mental
+                </button>
+                <button class="menu-item" onclick="scrollToSection('section8')" data-section="section8">
+                    <span class="menu-icon">🏛️</span>
+                    Regulasi & Keamanan
+                </button>
+                <button class="menu-item" onclick="scrollToSection('section9')" data-section="section9">
+                    <span class="menu-icon">🚀</span>
+                    Masa Depan Kripto
+                </button>
+                <button class="menu-item" onclick="scrollToSection('vocabulary')" data-section="vocabulary">
+                    <span class="menu-icon">📚</span>
+                    Kosakata
+                </button>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="section active" id="section1">
+                <h2 data-number="1">Latar Belakang Gabriel Rey & Awal Mula Trif</h2>
+                <p>Gabriel Rey berasal dari keluarga pengusaha "old money" dengan ayah berbisnis di real estate dan ibu di ritel. Meski mapan, ia memilih merintis dari nol tanpa modal orang tua.</p>
+                
+                <div class="highlight">
+                    <strong>Perjalanan Awal:</strong>
+                    <ul>
+                        <li><strong>Bisnis Pertama:</strong> Jualan isolasi/slotip sebagai langkah awal berbisnis mandiri</li>
+                        <li><strong>Kenal Bitcoin (2014):</strong> Saat kuliah IT di Petra, klien meminta integrasi Bitcoin sebagai metode pembayaran</li>
+                        <li><strong>Investasi Berani:</strong> Menginvestasikan seluruh tabungan saat harga Bitcoin Rp 3-4 juta setelah membaca white paper</li>
+                    </ul>
+                </div>
+
+                <div class="quote">
+                    💡 "Saya ingin membangun legacy sendiri. Orang tua saat itu tidak percaya pada aset digital seperti Bitcoin."
+                </div>
+
+                <p><strong>Ironi Berdirinya Trif (2015):</strong> Platform ini lahir karena Gabriel ingin take profit (mencairkan keuntungan) namun tidak ada platform lokal yang bisa menangani volume penjualannya. Yang terjadi malah sebaliknya - platformnya ramai oleh komunitas dan ia berakhir membeli lebih banyak Bitcoin.</p>
+            </div>
+
+            <div class="section" id="section2">
+                <h2 data-number="2">Penjelasan Bitcoin untuk Investor Konvensional</h2>
+                <p>Gabriel menjelaskan nilai fundamental Bitcoin kepada Dr. Tirta yang mewakili investor konvensional:</p>
+                
+                <div class="highlight">
+                    <strong>Asal Mula & Nilai:</strong>
+                    <ul>
+                        <li><strong>Pencipta:</strong> Satoshi Nakamoto (anonim) sebagai bentuk kekecewaan terhadap sistem keuangan tradisional (Fiat)</li>
+                        <li><strong>Biaya Produksi:</strong> Mining Bitcoin membutuhkan investasi alat dan biaya listrik sangat besar, sama seperti menambang emas</li>
+                        <li><strong>Kelangkaan (Scarcity):</strong> Jumlah dikunci secara matematis maksimal 21 juta koin</li>
+                        <li><strong>Nilai Jaringan:</strong> Terbentuk dari trust (kepercayaan) dan pertumbuhan jumlah pengguna yang bisa divaluasi</li>
+                    </ul>
+                </div>
+
+                <div class="quote">
+                    ✅ "Bitcoin bukan zero-sum game. Investasi jangka panjang adalah positive-sum, di mana 99% holder Bitcoin saat ini berada dalam posisi profit."
+                </div>
+            </div>
+
+            <div class="section" id="section3">
+                <h2 data-number="3">Asal Mula & Fungsi Aset Kripto Lain (Altcoin)</h2>
+                <p>Setiap aset kripto memiliki kegunaan dan filosofi yang berbeda:</p>
+
+                <div class="highlight">
+                    <strong>Ethereum (ETH):</strong>
+                    <p>Diciptakan oleh Vitalik Buterin dengan kegunaan 180 derajat berbeda dari Bitcoin. Jika BTC adalah "penyimpan nilai", ETH adalah platform untuk Smart Contract - perjanjian digital otomatis (contoh: klaim asuransi) yang tidak bisa wanprestasi.</p>
+                </div>
+
+                <div class="highlight">
+                    <strong>Stablecoin (USDT):</strong>
+                    <p>Sektor yang sangat "seksi" karena fungsinya memotong middleman seperti PayPal, Western Union, atau Visa/Mastercard untuk pengiriman uang (remitansi) antar negara.</p>
+                </div>
+
+                <div class="highlight">
+                    <strong>Solana (SOL):</strong>
+                    <p>Blockchain alternatif selain Ethereum yang popularitasnya meledak karena banyak digunakan untuk meluncurkan Meme Coin.</p>
+                </div>
+
+                <div class="quote">
+                    ⚠️ <strong>Meme Coin:</strong> Gabriel tegas menyebut asal mulanya murni karena "Orang pengin kaya". Ia menganggapnya murni spekulasi, hype, dan gambling dengan strategi "spray and pray" (tebar modal dan berdoa).
+                </div>
+            </div>
+
+            <div class="section" id="section4">
+                <h2 data-number="4">Strategi Trading Gabriel Rey</h2>
+                <p>Gabriel mengaku bukan fast trader, melainkan big trader (trader besar). Ia hanya trading 3-4 kali setahun, namun dengan size (jumlah) yang sangat besar dan keyakinan tinggi.</p>
+
+                <div class="highlight">
+                    <strong>Contoh Trading Geopolitik:</strong>
+                    <p>Ia berani membeli dalam jumlah besar saat perang Iran-Israel dimulai, berdasarkan analisis:</p>
+                    <ul>
+                        <li>Israel tidak suka perang berlarut-larut</li>
+                        <li>Trump (yang pro-kripto) tidak suka harga minyak naik</li>
+                        <li>Kombinasi faktor ini memberikan peluang entry yang kuat</li>
+                    </ul>
+                </div>
+
+                <p><strong>Karakteristik Trading Style:</strong> Volume besar, frekuensi rendah, conviction tinggi, analisis fundamental mendalam.</p>
+            </div>
+
+            <div class="section" id="section5">
+                <h2 data-number="5">3 Penghalang Sukses Anak Muda</h2>
+                <p>Gabriel menyebut peluang anak muda meniru kesuksesannya sangat kecil (0,0 sekian persen) karena 3 hal:</p>
+
+                <div class="highlight">
+                    <strong>1. Tidak Konsisten</strong>
+                    <p>Sering "loncat-loncat" bisnis sebelum menjadi "raja" di satu bidang. Belum master satu hal sudah ingin coba yang lain.</p>
+                </div>
+
+                <div class="highlight">
+                    <strong>2. Budaya Self-Reward</strong>
+                    <p>Terlalu cepat menikmati hasil. Gabriel mencontohkan dirinya baru membeli Hypercar di 2024, setelah 9 tahun berproses membangun Trif.</p>
+                </div>
+
+                <div class="highlight">
+                    <strong>3. Mental Lemah</strong>
+                    <p>Mudah "kena mental" saat menghadapi kesulitan, kritik, atau kegagalan. Tidak tahan pressure dan cepat menyerah.</p>
+                </div>
+            </div>
+
+            <div class="section" id="section6">
+                <h2 data-number="6">Filosofi "Golden Goose" dalam Bisnis</h2>
+                <p>Filosofi bisnis inti Gabriel Rey yang membedakannya dari entrepreneur biasa:</p>
+
+                <div class="quote">
+                    🦢 "Jangan menyembelih angsa (bisnis utama) untuk foya-foya. Gunakan telur emas (profit) untuk menciptakan angsa-angsa baru (diversifikasi)."
+                </div>
+
+                <div class="highlight">
+                    <strong>Prinsip Utama:</strong>
+                    <ul>
+                        <li>Jaga bisnis inti tetap kuat dan produktif</li>
+                        <li>Gunakan profit untuk ekspansi, bukan konsumsi berlebihan</li>
+                        <li>Diversifikasi dengan menciptakan "angsa" baru dari keuntungan</li>
+                        <li>Delayed gratification - tahan godaan menikmati hasil terlalu cepat</li>
+                    </ul>
+                </div>
+
+                <div class="quote">
+                    💎 <strong>Pesan Penutup:</strong> "Jangan fokus pada mimpi atau realita. Fokuslah menciptakan value dan jadi yang terbaik di bidangmu, maka uang akan mengikuti (money will follow)."
+                </div>
+            </div>
+
+            <div class="section" id="section7">
+                <h2 data-number="7">Didikan Keras & Pembentukan Mental Juang</h2>
+                <p>Gabriel sangat menghargai didikan "VOC" (keras) ayahnya yang membentuk karakternya hingga sekarang.</p>
+
+                <div class="highlight">
+                    <strong>Filosofi Parenting Ketat:</strong>
+                    <ul>
+                        <li>Meski keluarga mampu, ia diwajibkan naik motor ke kampus, bukan mobil</li>
+                        <li>Tidak diberi kemudahan finansial untuk membangun bisnis sendiri</li>
+                        <li>Diajarkan nilai kerja keras sejak dini</li>
+                        <li>Konsekuensi nyata untuk setiap pilihan</li>
+                    </ul>
+                </div>
+
+                <div class="quote">
+                    💪 "Didikan keras inilah yang membentuk mental juang saya. Tanpa itu, saya tidak akan bisa bertahan dalam bisnis kripto yang sangat volatile dan penuh tekanan."
+                </div>
+            </div>
+
+            <div class="section" id="section8">
+                <h2 data-number="8">Regulasi, Keamanan & Trust di Indonesia</h2>
+                <p>Gabriel menjawab kekhawatiran tentang keamanan platform kripto setelah kasus kolaps FTX:</p>
+
+                <div class="highlight">
+                    <strong>Perbedaan dengan FTX:</strong>
+                    <ul>
+                        <li><strong>Pengawasan Ketat:</strong> Platform resmi seperti Trif diawasi ketat oleh OJK dan Bappebti</li>
+                        <li><strong>Kustodian Terpisah:</strong> Dana nasabah disimpan terpisah di Kustodian (pihak ketiga), bukan dipegang exchange</li>
+                        <li><strong>Audit Berkala:</strong> Laporan keuangan dan audit rutin untuk transparansi</li>
+                        <li><strong>Regulasi Lokal:</strong> Tunduk pada hukum Indonesia yang ketat</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <strong>Membangun Trust:</strong>
+                    <p>Trif membeli 4 gedung kantor (bukan sewa) sebagai bukti komitmen jangka panjang dan membangun kepercayaan publik. Ini bukan hanya investasi properti, tapi juga strategi branding dan trust building.</p>
+                </div>
+            </div>
+
+            <div class="section" id="section9">
+                <h2 data-number="9">"The Great Wealth Transfer" - Masa Depan Kripto</h2>
+                <p>Gabriel sangat optimis dengan masa depan kripto, terutama di Indonesia dengan prediksi fenomena yang akan mengubah lanskap kekayaan:</p>
+
+                <div class="quote">
+                    🚀 "The Great Wealth Transfer" - Perpindahan Kekayaan Generasi
+                </div>
+
+                <div class="highlight">
+                    <strong>Prediksi Gabriel:</strong>
+                    <p>Generasi milenial dan Gen Z yang paham kripto akan menerima warisan dari orang tua mereka (yang konvensional) dan mengalihkan sebagian besar warisan tersebut ke aset digital seperti Bitcoin.</p>
+                    
+                    <strong>Faktor Pendukung:</strong>
+                    <ul>
+                        <li>Adopsi teknologi generasi muda yang tinggi</li>
+                        <li>Kepercayaan terhadap sistem desentralisasi</li>
+                        <li>Track record Bitcoin sebagai store of value</li>
+                        <li>Infrastruktur kripto yang semakin matang di Indonesia</li>
+                        <li>Regulasi yang semakin jelas dan supportif</li>
+                    </ul>
+                </div>
+
+                <p><strong>Implikasi:</strong> Indonesia berpotensi menjadi salah satu pasar kripto terbesar di Asia dalam 10-20 tahun ke depan saat terjadi transfer kekayaan antar generasi.</p>
+            </div>
+
+            <div class="section vocabulary-section" id="vocabulary">
+                <h2 data-number="📚">Kosakata Kripto & Bisnis untuk Pemula</h2>
+                <table class="vocab-table">
+                    <thead>
+                        <tr>
+                            <th>Istilah</th>
+                            <th>Penjelasan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>White Paper</strong></td>
+                            <td>Dokumen teknis yang menjelaskan konsep, teknologi, dan rencana sebuah proyek kripto.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mining</strong></td>
+                            <td>Proses memvalidasi transaksi dan menciptakan Bitcoin baru menggunakan komputer berkekuatan tinggi.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Take Profit</strong></td>
+                            <td>Menjual aset untuk mengambil keuntungan dari kenaikan harga.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Smart Contract</strong></td>
+                            <td>Perjanjian digital otomatis yang dieksekusi tanpa perantara saat kondisi terpenuhi.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Altcoin</strong></td>
+                            <td>Semua cryptocurrency selain Bitcoin (Alternative Coin).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stablecoin</strong></td>
+                            <td>Cryptocurrency yang nilainya dipatok ke aset stabil seperti dolar AS (contoh: USDT).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Blockchain</strong></td>
+                            <td>Teknologi buku besar digital terdesentralisasi yang mencatat semua transaksi kripto.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Meme Coin</strong></td>
+                            <td>Cryptocurrency yang dibuat berdasarkan meme/joke internet, biasanya sangat spekulatif.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Spray and Pray</strong></td>
+                            <td>Strategi investasi berisiko: menyebar modal ke banyak aset dengan harapan salah satunya sukses besar.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IRR (Internal Rate of Return)</strong></td>
+                            <td>Tingkat keuntungan tahunan dari investasi, dihitung secara komprehensif.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kustodian</strong></td>
+                            <td>Pihak ketiga independen yang menyimpan dan menjaga aset nasabah.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exchange</strong></td>
+                            <td>Platform perdagangan cryptocurrency (seperti Trif, Binance, dll).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volatile</strong></td>
+                            <td>Kondisi harga yang berfluktuasi drastis dalam waktu singkat.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Store of Value</strong></td>
+                            <td>Aset yang dapat mempertahankan nilai dalam jangka panjang (seperti emas atau Bitcoin).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Legacy</strong></td>
+                            <td>Warisan atau jejak yang ditinggalkan untuk generasi berikutnya.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💎 Rangkuman ini disusun berdasarkan podcast "Super Mahal" Gabriel Rey x Dr. Tirta</p>
+            <p>🎯 Untuk keperluan edukasi dan referensi tentang dunia kripto dan bisnis</p>
+            <p>⚠️ Bukan nasihat investasi - selalu lakukan riset sendiri (DYOR)</p>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <span class="nav-dot active" onclick="scrollToSection('section1')"></span>
+        <span class="nav-dot" onclick="scrollToSection('section2')"></span>
+        <span class="nav-dot" onclick="scrollToSection('section3')"></span>
+        <span class="nav-dot" onclick="scrollToSection('section4')"></span>
+        <span class="nav-dot" onclick="scrollToSection('section5')"></span>
+        <span class="nav-dot" onclick="scrollToSection('section6')"></span>
+        <span class="nav-dot" onclick="scrollToSection('section7')"></span>
+        <span class="nav-dot" onclick="scrollToSection('section8')"></span>
+        <span class="nav-dot" onclick="scrollToSection('section9')"></span>
+        <span class="nav-dot" onclick="scrollToSection('vocabulary')"></span>
+    </div>
+
+    <button class="scroll-to-top" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Scroll to top of content area
+            document.querySelector('.content-grid').scrollIntoView({
+                behavior: 'smooth'
+            });
+            
+            // Update active menu item
+            updateActiveMenuItem(sectionId);
+            
+            // Update navigation dots
+            updateNavigationDots(sectionId);
+        }
+
+        // Update active menu item
+        function updateActiveMenuItem(activeSection) {
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            const activeItem = document.querySelector(`[data-section="${activeSection}"]`);
+            if (activeItem) {
+                activeItem.classList.add('active');
+            }
+        }
+
+        // Update navigation dots
+        function updateNavigationDots(activeSection) {
+            const sections = ['section1', 'section2', 'section3', 'section4', 'section5', 'section6', 'section7', 'section8', 'section9', 'vocabulary'];
+            const activeIndex = sections.indexOf(activeSection);
+            
+            document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === activeIndex) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollButton = document.querySelector('.scroll-to-top');
+            if (window.pageYOffset > 300) {
+                scrollButton.classList.add('visible');
+            } else {
+                scrollButton.classList.remove('visible');
+            }
+        });
+
+        // Add hover effects to sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.addEventListener('mouseenter', function() {
+                if (this.classList.contains('active')) {
+                    this.style.transform = 'translateY(-5px)';
+                }
+            });
+            
+            section.addEventListener('mouseleave', function() {
+                if (this.classList.contains('active')) {
+                    this.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Add click effect to vocabulary table rows
+        document.querySelectorAll('.vocab-table tr').forEach(row => {
+            row.addEventListener('click', function() {
+                this.style.backgroundColor = '#e8f4fd';
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html
